@@ -1,0 +1,27 @@
+# Linux System Security Analyzer (Basic)
+
+Um script em Python para verificar pontos básicos de segurança em sistemas Linux.  
+Ele faz checagens rápidas de configuração, permissões, processos suspeitos e logs, servindo como um "checklist inicial" de segurança.
+
+## O que ele faz
+- Mostra informações básicas do sistema (kernel, distribuição, uptime).
+- Verifica usuários com UID 0 e entradas `NOPASSWD` no sudo.
+- Identifica instalação do CVS e dá dicas sobre vulnerabilidades em pacotes.
+- Lista portas abertas e analisa configurações do SSH.
+- Procura arquivos world-writable e binários SUID/SGID.
+- Analisa logs de autenticação e sistema em busca de falhas.
+- Checa processos rodando a partir de locais suspeitos (`/tmp`, `/dev/shm`).
+- Dá recomendações gerais de próximos passos em segurança.
+
+## Como usar
+```bash
+chmod +x security_analyzer.py
+./security_analyzer.py
+
+#Para melhores resultados, execute como root:
+sudo ./security_analyzer.py
+
+## Aviso
+
+## Este script não substitui uma auditoria profissional ou ferramentas completas como Lynis, OpenSCAP ou Nessus.
+## É apenas um ponto de partida para ajudar a identificar problemas óbvios.
